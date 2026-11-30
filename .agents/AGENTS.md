@@ -1,53 +1,38 @@
-# Antigravity Workspace Rules — Computer Science Study
+# Workspace Rules — Computer Science Study
 
 ## Identity
 This workspace is used for learning C, C++, and Python. The user is a student following Bro Code courses.
 
 ## Language & Toolchain
 
-| Language | Compiler/Interpreter | Formatter |
-|----------|---------------------|-----------|
-| C        | `gcc` (MinGW-W64 15.2.0 at `C:\mingw64\bin\gcc.exe`) | `clang-format` — config at workspace root `.clang-format` |
-| C++      | `g++` (MinGW-W64 15.2.0 at `C:\mingw64\bin\g++.exe`) | `clang-format` — config at workspace root `.clang-format` |
-| Python   | `C:/Program Files/Python312/python.exe` (Python 3.12) | `black` — config at workspace root `pyproject.toml` |
+| Language | Compiler/Interpreter |
+|----------|----------------------|
+| C        | `gcc` on `PATH` |
+| C++      | `g++` on `PATH` |
+| Python   | `python` on `PATH` (Python 3.12) |
 
-Formatter binaries are at: `C:\Program Files\Python312\Scripts\`
-- `black.exe` — Python formatter
-- `autopep8.exe` — Python PEP 8 fixer
-- `clang-format.exe` — C/C++ formatter
+Use the workspace `.venv` for Machine-Learning examples and notebooks. There are no formatter executables or formatter configuration files currently set up in this workspace; check availability with `Get-Command black, clang-format -ErrorAction SilentlyContinue` before using either.
 
 ## Run Button Behavior (Play / "run this" / "execute")
 
-When the user clicks **Run** or says "run", "execute", "test this", use these exact PowerShell commands. They clear the terminal first for a clean output!
+When the user clicks **Run** or says "run", "execute", or "test this", use the following PowerShell commands. Do not stop unrelated processes by name.
 
 ### Python (`.py`)
 ```powershell
-clear ; Stop-Process -Name python -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 200; & 'C:/Program Files/Python312/python.exe' "<ABSOLUTE_PATH_TO_FILE>"
+python "<ABSOLUTE_PATH_TO_FILE>"
 ```
 
 ### C (`.c`)
 ```powershell
-clear ; cd "<FILE_DIRECTORY>" ; Stop-Process -Name aout -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 200; gcc -Wall "<FILENAME.c>" -o aout ; if ($?) { & ./aout.exe }
+Push-Location "<FILE_DIRECTORY>"; gcc -Wall "<FILENAME.c>" -o aout.exe; if ($LASTEXITCODE -eq 0) { .\aout.exe }; Pop-Location
 ```
 
 ### C++ (`.cpp`)
 ```powershell
-clear ; cd "<FILE_DIRECTORY>" ; Stop-Process -Name aout -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 200; g++ -Wall -std=c++17 "<FILENAME.cpp>" -o aout ; if ($?) { & ./aout.exe }
+Push-Location "<FILE_DIRECTORY>"; g++ -Wall -std=c++17 "<FILENAME.cpp>" -o aout.exe; if ($LASTEXITCODE -eq 0) { .\aout.exe }; Pop-Location
 ```
 
 **Important**: Always quote paths because the workspace path contains spaces (`00-system A`, `C language`).
-
-## Formatting Commands
-
-### Format Python file
-```powershell
-& "C:\Users\mayan\AppData\Local\Python\pythoncore-3.14-64\Scripts\black.exe" "<file.py>"
-```
-
-### Format C or C++ file
-```powershell
-& "C:\Users\mayan\AppData\Local\Python\pythoncore-3.14-64\Scripts\clang-format.exe" -i "<file.c or file.cpp>"
-```
 
 ## Code Style Preferences
 
