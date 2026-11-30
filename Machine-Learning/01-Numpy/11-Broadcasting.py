@@ -13,7 +13,9 @@ array1 = np.array([[1, 2, 3],
                    [7, 8, 9]])
 
 
-array2 = np.array([[1], [2], [3]])
+array2 = np.array([[1],
+                   [2],
+                   [3]])
 
 print(array1.shape)
 print(array2.shape)
