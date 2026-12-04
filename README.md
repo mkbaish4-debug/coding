@@ -8,7 +8,7 @@ A personal workspace for C, C++, Python, and introductory machine-learning cours
 - `Languages/python/Bro_Code/` - Python course exercises.
 - `Machine-Learning/01-Numpy/` - NumPy lessons.
 - `Machine-Learning/02-Pandas/` - Pandas lessons and data examples.
-- `Machine-Learning/03-Matplotlib/` - Matplotlib course material.
+- `Machine-Learning/03-Matplotlib/` - Matplotlib lessons.
 - `Machine-Learning/notebooks/` - Jupyter notebooks.
 - `Machine-Learning/datasets/` and `Machine-Learning/projects/` - datasets and projects.
 
