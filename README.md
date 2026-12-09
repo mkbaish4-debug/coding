@@ -29,8 +29,6 @@ Install the VS Code Python and Jupyter extensions, then select `.venv` as the Py
 & ".\.venv\Scripts\python.exe" ".\Machine-Learning\01-Numpy\01.py"
 ```
 
-The `.venv` directory is local to this machine and excluded from Git. The video lessons and compiled executables are also ignored, so they are not backed up in the repository.
-
 ## Run C and C++ examples
 
 Install MinGW-w64 and ensure `gcc` and `g++` are available on `PATH`. Compile each example from its containing directory, for example:
